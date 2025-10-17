@@ -1,0 +1,23 @@
+@page "{id:int}"
+@model TodoApp.Pages.Todos.EditModel
+@{
+    ViewData["Title"] = "Edit";
+}
+<h1>Edit</h1>
+<form method="post">
+    <input type="hidden" asp-for="Item.Id" />
+    <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input asp-for="Item.Title" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Due Date</label>
+        <input asp-for="Item.DueDate" type="date" class="form-control" />
+    </div>
+    <div class="form-check mb-3">
+        <input asp-for="Item.IsDone" class="form-check-input" />
+        <label class="form-check-label" for="Item_IsDone">Is Done</label>
+    </div>
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+</form>

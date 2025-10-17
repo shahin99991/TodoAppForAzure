@@ -1,0 +1,36 @@
+@page
+@using TodoApp.Models
+@inject TodoApp.Data.AppDbContext Db
+@{
+    ViewData["Title"] = "Todos";
+    var items = Db.TodoItems.OrderBy(t => t.IsDone).ThenBy(t => t.DueDate).ToList();
+}
+<h1>Todos</h1>
+<p>
+    <a class="btn btn-primary" asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Due</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var t in items)
+    {
+        <tr>
+            <td>@t.Title</td>
+            <td>@t.DueDate?.ToString("yyyy-MM-dd")</td>
+            <td>@(t.IsDone ? "Done" : "Open")</td>
+            <td>
+                <a asp-page="Edit" asp-route-id="@t.Id">Edit</a> |
+                <a asp-page="Details" asp-route-id="@t.Id">Details</a> |
+                <a asp-page="Delete" asp-route-id="@t.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

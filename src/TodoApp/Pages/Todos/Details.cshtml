@@ -1,0 +1,20 @@
+@page "{id:int}"
+@model TodoApp.Pages.Todos.DetailsModel
+@{
+    ViewData["Title"] = "Details";
+}
+<h1>Details</h1>
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">Title</dt>
+        <dd class="col-sm-10">@Model.Item.Title</dd>
+        <dt class="col-sm-2">Due</dt>
+        <dd class="col-sm-10">@Model.Item.DueDate?.ToString("yyyy-MM-dd")</dd>
+        <dt class="col-sm-2">Status</dt>
+        <dd class="col-sm-10">@(Model.Item.IsDone ? "Done" : "Open")</dd>
+    </dl>
+</div>
+<p>
+    <a asp-page="Edit" asp-route-id="@Model.Item.Id" class="btn btn-primary">Edit</a>
+    <a asp-page="Index" class="btn btn-secondary">Back</a>
+</p>
